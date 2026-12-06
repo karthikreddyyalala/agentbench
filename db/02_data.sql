@@ -1,6 +1,6 @@
 -- 02_data.sql : sample data 
 
--- 4 users (passwords are bcrypt hashes, not real passwords)
+-- 4 users (placeholder password hashes)
 INSERT INTO users (username, email, password) VALUES
 ('alex_dev',     'alex.dev@example.com',     '$2b$10$Qe8kL1vZpY3mN6tR9wX2uO7aB4cD5eF6gH7iJ8kL9mN0oP1qR2sT3'),
 ('priya_ml',     'priya.ml@example.com',     '$2b$10$Zx9cV8bN7mA6sD5fG4hJ3kL2qW1eR0tY9uI8oP7aS6dF5gH4jK3l2'),
