@@ -1,0 +1,30 @@
+<%- include('partials/header') %>
+<h1>Runs</h1>
+<form method="get" action="/runs">
+  <label>Status
+    <select name="status" onchange="this.form.submit()">
+      <% ['', 'Running', 'Completed', 'Failed'].forEach(s => { %>
+        <option value="<%= s %>" <%= s === status ? 'selected' : '' %>><%= s || 'All' %></option>
+      <% }) %>
+    </select>
+  </label>
+  <a class="button" href="/runs/new">+ Start Run</a>
+</form>
+
+<table>
+  <tr><th>ID</th><th>Agent</th><th>Task</th><th>Status</th><th>Score</th><th>Tokens</th><th>Cost ($)</th><th>Started</th></tr>
+  <% runs.forEach(r => { %>
+    <tr>
+      <td><a href="/runs/<%= r.run_id %>"><%= r.run_id %></a></td>
+      <td><%= r.agent %></td>
+      <td><%= r.prompt %></td>
+      <td><span class="status <%= r.status %>"><%= r.status %></span></td>
+      <td><%= r.score === null ? '-' : r.score %></td>
+      <td><%= r.total_tokens %></td>
+      <td><%= r.cost %></td>
+      <td><%= r.start_time.toLocaleString() %></td>
+    </tr>
+  <% }) %>
+</table>
+<p class="note"><%= runs.length %> run(s) shown.</p>
+<%- include('partials/footer') %>

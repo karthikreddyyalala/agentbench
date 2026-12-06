@@ -1,0 +1,22 @@
+<%- include('partials/header') %>
+<h1>Leaderboard</h1>
+<form method="get" action="/leaderboard">
+  <label>Benchmark
+    <select name="benchmark_id" onchange="this.form.submit()">
+      <% benchmarks.forEach(b => { %>
+        <option value="<%= b.benchmark_id %>" <%= b.benchmark_id === benchmarkId ? 'selected' : '' %>><%= b.name %></option>
+      <% }) %>
+    </select>
+  </label>
+</form>
+
+<table>
+  <tr><th>Rank</th><th>Agent</th><th>Model</th><th>Runs</th><th>Avg Score</th><th>Tokens</th><th>Total Cost ($)</th></tr>
+  <% rows.forEach((r, i) => { %>
+    <tr><td><%= i + 1 %></td><td><%= r.agent %></td><td><%= r.model %></td><td><%= r.runs %></td>
+        <td><%= r.avg_score %></td><td><%= r.tokens %></td><td><%= r.total_cost %></td></tr>
+  <% }) %>
+</table>
+<% if (rows.length === 0) { %><p>No completed runs for this benchmark yet.</p><% } %>
+<p class="note">Only Completed runs are counted. Ranked by average score, then lower cost.</p>
+<%- include('partials/footer') %>

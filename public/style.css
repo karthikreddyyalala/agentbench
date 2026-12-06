@@ -1,0 +1,24 @@
+body { font-family: Arial, sans-serif; margin: 0; background: #f6f7f9; color: #222; }
+nav { background: #8c1d40; padding: 12px 24px; }
+nav strong { color: #ffc627; margin-right: 24px; font-size: 18px; }
+nav a { color: #fff; margin-right: 18px; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+table { border-collapse: collapse; width: 100%; background: #fff; margin: 12px 0; }
+th, td { border: 1px solid #ddd; padding: 8px; text-align: left; font-size: 14px; }
+th { background: #eef0f3; }
+table.kv th { width: 180px; }
+.card { background: #fff; padding: 16px; border: 1px solid #ddd; max-width: 600px; }
+.card label { display: block; margin-bottom: 10px; }
+.card input, .card select { display: block; width: 100%; padding: 6px; margin-top: 4px; box-sizing: border-box; }
+fieldset { border: 1px solid #ddd; margin: 12px 0; }
+button, .button { background: #8c1d40; color: #fff; border: 0; padding: 8px 16px; cursor: pointer; text-decoration: none; font-size: 14px; }
+button.danger { background: #b00020; margin-top: 12px; }
+button.small { padding: 4px 10px; margin: 0; }
+.status { padding: 2px 8px; border-radius: 10px; font-size: 13px; }
+.status.Completed { background: #d4edda; }
+.status.Failed { background: #f8d7da; }
+.status.Running { background: #fff3cd; }
+.error { background: #f8d7da; border: 1px solid #f1aeb5; padding: 12px; }
+.note { color: #666; font-size: 13px; }
+code { font-size: 12px; }

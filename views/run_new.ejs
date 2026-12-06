@@ -1,0 +1,17 @@
+<%- include('partials/header') %>
+<h1>Start a Run</h1>
+<p>Pick an agent and a task. The database sets status to Running and leaves the score empty until the run finishes.</p>
+<form method="post" action="/runs" class="card">
+  <label>Agent
+    <select name="agent_id" required>
+      <% agents.forEach(a => { %><option value="<%= a.agent_id %>"><%= a.name %></option><% }) %>
+    </select>
+  </label>
+  <label>Task
+    <select name="task_id" required>
+      <% tasks.forEach(t => { %><option value="<%= t.task_id %>">[<%= t.benchmark %>] <%= t.prompt %></option><% }) %>
+    </select>
+  </label>
+  <button type="submit">Start Run</button>
+</form>
+<%- include('partials/footer') %>

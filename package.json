@@ -1,0 +1,16 @@
+{
+  "name": "agentbench",
+  "version": "1.0.0",
+  "description": "CSE 412 Group 42 - AgentBench web app (Phase 3)",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "Group 42",
+  "license": "ISC",
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "pg": "^8.23.1"
+  }
+}

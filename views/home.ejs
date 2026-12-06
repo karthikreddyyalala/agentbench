@@ -1,0 +1,18 @@
+<%- include('partials/header') %>
+<h1>Dashboard</h1>
+<p>AgentBench logs and compares LLM agent runs on benchmark tasks.</p>
+
+<h2>Rows in each table</h2>
+<table>
+  <tr><% for (const k in counts) { %><th><%= k %></th><% } %></tr>
+  <tr><% for (const k in counts) { %><td><%= counts[k] %></td><% } %></tr>
+</table>
+
+<h2>Runs by status</h2>
+<table>
+  <tr><th>Status</th><th>Count</th></tr>
+  <% statuses.forEach(s => { %>
+    <tr><td><a href="/runs?status=<%= s.status %>"><%= s.status %></a></td><td><%= s.total %></td></tr>
+  <% }) %>
+</table>
+<%- include('partials/footer') %>

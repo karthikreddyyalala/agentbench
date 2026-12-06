@@ -1,0 +1,52 @@
+<%- include('partials/header') %>
+<h1>Run <%= run.run_id %> <span class="status <%= run.status %>"><%= run.status %></span></h1>
+
+<table class="kv">
+  <tr><th>Agent</th><td><%= run.agent %> (<%= run.model %>)</td></tr>
+  <tr><th>Task</th><td><%= run.prompt %></td></tr>
+  <tr><th>Expected output</th><td><%= run.expected_output %></td></tr>
+  <tr><th>Actual output</th><td><%= run.actual_output || '-' %></td></tr>
+  <tr><th>Score</th><td><%= run.score === null ? '-' : run.score %></td></tr>
+  <tr><th>Tokens / Cost</th><td><%= run.total_tokens %> / $<%= run.cost %></td></tr>
+  <tr><th>Start / End</th><td><%= run.start_time.toLocaleString() %> / <%= run.end_time ? run.end_time.toLocaleString() : '-' %></td></tr>
+</table>
+
+<h2>Tool calls</h2>
+<% if (toolCalls.length === 0) { %>
+  <p>This run did not use any tools.</p>
+<% } else { %>
+  <table>
+    <tr><th>Tool</th><th>Input</th><th>Output</th><th>Duration (ms)</th><th>Called at</th></tr>
+    <% toolCalls.forEach(tc => { %>
+      <tr><td><%= tc.tool_name %></td><td><code><%= JSON.stringify(tc.input) %></code></td>
+          <td><code><%= JSON.stringify(tc.output) %></code></td><td><%= tc.duration_ms %></td>
+          <td><%= tc.called_at.toLocaleString() %></td></tr>
+    <% }) %>
+  </table>
+<% } %>
+
+<h2>Finish / update this run</h2>
+<form method="post" action="/runs/<%= run.run_id %>/finish" class="card">
+  <label>Status
+    <select name="status">
+      <% ['Completed', 'Failed', 'Running'].forEach(s => { %><option <%= s === run.status ? 'selected' : '' %>><%= s %></option><% }) %>
+    </select>
+  </label>
+  <label>Actual output <input name="actual_output" value="<%= run.actual_output || '' %>"></label>
+  <label>Score (0 to 100) <input name="score" type="number" step="0.01" value="<%= run.score === null ? '' : run.score %>"></label>
+  <label>Total tokens <input name="total_tokens" type="number" value="<%= run.total_tokens %>" required></label>
+  <label>Cost ($) <input name="cost" type="number" step="0.0001" value="<%= run.cost %>" required></label>
+  <fieldset>
+    <legend>Log a tool call (optional, saved in the same transaction)</legend>
+    <label>Tool name <input name="tool_name" placeholder="calculator"></label>
+    <label>Input <input name="tool_input" placeholder="57 + 1969"></label>
+    <label>Output <input name="tool_output" placeholder="2026"></label>
+    <label>Duration (ms) <input name="duration_ms" type="number" value="0"></label>
+  </fieldset>
+  <button type="submit">Save</button>
+</form>
+
+<form method="post" action="/runs/<%= run.run_id %>/delete" onsubmit="return confirm('Delete run <%= run.run_id %>? Its tool calls are deleted too.')">
+  <button type="submit" class="danger">Delete this run</button>
+</form>
+<%- include('partials/footer') %>

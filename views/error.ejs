@@ -1,0 +1,8 @@
+<%- include('partials/header') %>
+<h1>The database rejected this request</h1>
+<div class="error">
+  <p><strong><%= message %></strong></p>
+  <% if (detail) { %><p><%= detail %></p><% } %>
+</div>
+<p><a href="javascript:history.back()">Go back</a></p>
+<%- include('partials/footer') %>
